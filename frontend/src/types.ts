@@ -11,7 +11,7 @@ export interface Professional {
   distanceKm?: number | null;
 }
 export type ProfessionalSummary = Pick<Professional, 'id' | 'name' | 'specialty' | 'city' | 'address' | 'fee'>;
-export type AppView = 'search' | 'appointments' | 'recherche' | 'espace' | 'admin';
+export type AppView = 'search' | 'appointments' | 'recherche' | 'espace' | 'admin' | 'pro';
 export interface AppointmentHistoryEntry {
   action: string;
   label: string;
@@ -68,11 +68,11 @@ export const specialties: Record<string, string> = {
   dentistry: 'Chirurgie dentaire',
 };
 export const dateLabel = (date: string) =>
-  new Intl.DateTimeFormat('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris'}).format(
+  new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' }).format(
     new Date(date),
   );
 export const timeLabel = (date: string) =>
-  new Intl.DateTimeFormat('fr-FR', {hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris'}).format(
+  new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }).format(
     new Date(date),
   );
 export interface PlatformClinic {
@@ -126,4 +126,10 @@ export interface CalendarEntry {
   startsAt: string;
   patient: string;
   status: string;
+}
+
+export interface consul {
+  medicine: string;
+  dosage: string;
+  duration: number;
 }

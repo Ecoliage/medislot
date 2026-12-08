@@ -17,15 +17,17 @@ const emit = defineEmits<{
   <header class="header">
     <button class="brand" @click="emit('home')">MediSlot<span class="brand-dot">.</span></button>
     <nav aria-label="Navigation principale">
-      <button :class="{active: view === 'search'}" @click="emit('navigate', 'search')">Trouver un praticien</button
-      ><button :class="{active: view === 'appointments'}" @click="emit('appointments')">Mes rendez-vous</button
-      ><button :class="{active: view === 'recherche'}" @click="emit('navigate', 'recherche')">Recherche avancée</button
-      ><button :class="{active: view === 'espace'}" @click="emit('navigate', 'espace')">Espace patient</button
-      ><button v-if="user?.role === 'ADMIN'" :class="{active: view === 'admin'}" @click="emit('navigate', 'admin')">Admin</button
-      ><button v-if="user" @click="emit('toggleNotices')" :aria-expanded="showNotices">
-        Notifications <span class="count">{{ noticeCount }}</span></button
-      ><button v-if="!user" class="login" @click="emit('login')">Se connecter</button
-      ><button v-else class="login" @click="emit('logout')">{{ user.name.split(' ')[0] }} · Déconnexion</button>
+      <button :class="{active: view === 'search'}" @click="emit('navigate', 'search')">Trouver un praticien</button>
+      <button :class="{active: view === 'appointments'}" @click="emit('appointments')">Mes rendez-vous</button>
+      <button :class="{active: view === 'recherche'}" @click="emit('navigate', 'recherche')">Recherche avancée</button>
+      <button :class="{active: view === 'espace'}" @click="emit('navigate', 'espace')">Espace patient</button>
+      <button :class="{active: view === 'pro'}" @click="emit('navigate', 'pro')">Espace pro</button>
+      <button v-if="user?.role === 'ADMIN'" :class="{active: view === 'admin'}" @click="emit('navigate', 'admin')">Admin</button>
+      <button v-if="user" @click="emit('toggleNotices')" :aria-expanded="showNotices">
+        Notifications <span class="count">{{ noticeCount }}</span>
+      </button>
+      <button v-if="!user" class="login" @click="emit('login')">Se connecter</button>
+      <button v-else class="login" @click="emit('logout')">{{ user.name.split(' ')[0] }} · Déconnexion</button>
     </nav>
   </header>
   <div class="clinic-bar">

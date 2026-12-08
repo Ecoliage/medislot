@@ -13,6 +13,7 @@ import SearchView from './views/SearchView.vue';
 import AppointmentsView from './views/AppointmentsView.vue';
 import AdvancedSearchView from './views/AdvancedSearchView.vue';
 import PatientSpaceView from './views/PatientSpaceView.vue';
+import ProSpaceView from './views/ProSpaceView.vue';
 import ClinicView from './views/ClinicView.vue';
 import {usePractitionerSearch} from './composables/usePractitionerSearch';
 import {useAppointments} from './composables/useAppointments';
@@ -197,6 +198,7 @@ onBeforeUnmount(() => window.removeEventListener('popstate', leaveByHistory));
   </AppointmentsView>
   <AdvancedSearchView v-else-if="view === 'recherche'" />
   <PatientSpaceView v-else-if="view === 'espace'" :onglet="ongletEspace" />
+  <ProSpaceView v-else-if="view === 'pro'" :onglet="ongletEspace" />
   <ClinicView v-else-if="view === 'admin' && session.user?.role === 'ADMIN'" />
   <main v-else-if="view === 'admin'" id="main" class="main">
     <p v-if="!session.user">Connectez-vous avec un compte administrateur pour accéder à cette page.</p>
