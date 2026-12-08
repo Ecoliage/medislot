@@ -4,6 +4,7 @@ import {api} from '../api';
 import { consul, type Professional } from '../types';
 import { searchProfessionals} from '../services/practitionersService';
 import { Place } from '../geo';
+import QRCode from 'qrcode';
 
 interface Ord {
     patient: string;
@@ -26,7 +27,9 @@ const patient = ref('');
 let consuls = ref<consul[]>([]);
 const message = ref('');
 const reason = ref('');
-const doc = ref('')
+const doc = ref('');
+const qrCode = ref('');
+const accessUrl = ref('');
 let docs = ref<Professional[]>([]);
 let searchPro = searchProfessionals(state);
 
@@ -54,10 +57,17 @@ async function enregistrer() {
       doctor: string;
       medications: consul[]
     } = {patient: patient.value, reason: reason.value, doctor: doc.value, medications: consuls.value};
-    await api<Ord>('/prescriptions', {
+    const resultat = await api<{ accessUrl: string }>('/prescriptions', {
       method: 'POST',
       body: JSON.stringify(corps),
     });
+    accessUrl.value = resultat.accessUrl;
+
+    qrCode.value = await QRCode.toDataURL(resultat.accessUrl, {
+      width: 250,
+      margin: 2,
+    });
+
     message.value = 'Nouvel Ordonnance enregistrée';
   } catch (e) {
     message.value = e instanceof Error ? e.message : String(e);
@@ -109,6 +119,37 @@ onMounted(async () => {
       <button @click="addRow">+ Ajouter un médicament</button>
       <button class="primary" type="submit">Enregistrer</button>
     </form>
+    <div v-if="qrCode" class="qr-section">
+      <h3>Prescription enregistrée</h3>
+
+      <p>Scannez ce QR code pour consulter l'ordonnance.</p>
+
+      <img :src="qrCode" alt="QR code de la prescription" />
+
+      <p>
+        <a :href="accessUrl" target="_blank">
+          Ouvrir la prescription
+        </a>
+      </p>
+    </div>
     <p class="subtle">{{ message }}</p>
   </div>
 </template>
+
+<style>
+.qr-section {
+  margin-top: 25px;
+  padding: 20px;
+  text-align: center;
+  border: 1px solid var(--border, #ddd);
+  border-radius: 12px;
+}
+
+.qr-section img {
+  width: 250px;
+  max-width: 100%;
+  height: auto;
+  margin: 15px auto;
+  display: block;
+}
+</style>
