@@ -19,10 +19,6 @@ Pour développer ou tester hors conteneurs, il faut en plus :
 - Node 24 (version de l'image Docker et de la CI) avec npm. Avec Node 22.22.0, `npm ci` affiche des avertissements `EBADENGINE` (jsdom demande 22.22.2 ou plus) mais les tests passent.
 - Docker démarré, pour les tests d'intégration du back (Testcontainers).
 
-Les commandes suivantes sont à utiliser la 1ere fois que l'image est crée
-- docker compose exec frontend npm install qrcode
-- docker compose exec frontend npm install -D @types/qrcode
-
 ## Démarrage rapide
 
 Depuis la racine du dépôt :
